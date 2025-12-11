@@ -1,0 +1,8 @@
+---
+- hosts: all
+  tasks:
+    - name: "create a directory"
+      file:
+        path: /home/ansUser/file_playbook_dir
+        state: directory
+        mode: "755"

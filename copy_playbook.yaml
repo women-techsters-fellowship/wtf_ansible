@@ -1,0 +1,7 @@
+---
+- hosts: app
+  tasks:
+    - name: copy a file 
+      copy:
+        src: /home/ansUser/wtf_ansible/copy_playbook.yaml
+        dest: /home/ansUser/wtf_ansible/

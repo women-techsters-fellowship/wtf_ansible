@@ -1,0 +1,39 @@
+---
+
+# FIrst Play
+
+- hosts: db
+  become: true
+  tasks:
+   - name: install
+     apt:
+        name: nginx
+        state: present
+
+# Second Play
+- name: enable nginx
+  hosts: db
+  become: yes
+  tasks:
+    - name: enable nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+# Third Play
+- name: change default landing page  
+  hosts: db
+  become: yes
+  tasks:
+    - name: modify nginx default landing page
+      copy:
+        content: |
+         <h1> welcome to wtf ansible class </h1>
+         <p> Coming from ansible playbook </p>
+        dest: /var/www/html/index.html
+        mode: "755"
+    - name: reload nginx to apply change
+      service:
+       name: nginx
+       state: reloaded     

@@ -1,0 +1,6 @@
+---
+- name: run an installed role
+  hosts: all
+  become: yes
+  roles:
+    - 0x646e78.docker_debian
